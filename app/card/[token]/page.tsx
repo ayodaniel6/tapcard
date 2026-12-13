@@ -1,3 +1,5 @@
+import LeadForm from "./LeadForm";
+
 type CardProfile = {
   name: string;
   role: string;
@@ -74,6 +76,13 @@ export default async function CardPage({
   Save Contact
 </a>
 
+{/* Passive lead capture — collapsed by default */}
+<LeadForm token={token} />
+
+{/* Tiny debug line so you can see the token flowing through */}
+<p className="mt-6 text-center text-xs text-slate-600">
+  token: {token}
+</p>
         {/* Tiny debug line so you can see the token flowing through */}
         <p className="mt-6 text-center text-xs text-slate-600">
           token: {token}
