@@ -1,36 +1,25 @@
-type CardProfile = {
+import { getProfileByToken } from "@/lib/profiles";
+
+function buildVCard(profile: {
   name: string;
-  role: string;
-  company: string;
-  bio: string;
-  phone: string;
-  email: string;
-};
-
-const SAMPLE_PROFILE: CardProfile = {
-  name: "Ada Okafor",
-  role: "Product Designer",
-  company: "Northwind Studio",
-  bio: "I design calm interfaces for messy problems. Currently building tools for independent teams.",
-  phone: "+234 801 234 5678",
-  email: "ada@northwind.studio",
-};
-
-function buildVCard(profile: CardProfile): string {
-  // vCard 3.0 — the most widely compatible version across iOS and Android.
-  // Lines are CRLF-terminated per spec; \r\n is intentional.
+  role: string | null;
+  company: string | null;
+  bio: string | null;
+  phone: string | null;
+  email: string | null;
+}): string {
   const lines = [
     "BEGIN:VCARD",
     "VERSION:3.0",
     `FN:${profile.name}`,
     `N:${profile.name.split(" ").slice(1).join(" ")};${profile.name.split(" ")[0]};;;`,
-    `ORG:${profile.company}`,
-    `TITLE:${profile.role}`,
-    `TEL;TYPE=CELL:${profile.phone.replace(/\s/g, "")}`,
-    `EMAIL;TYPE=WORK:${profile.email}`,
-    `NOTE:${profile.bio}`,
-    "END:VCARD",
   ];
+  if (profile.company) lines.push(`ORG:${profile.company}`);
+  if (profile.role) lines.push(`TITLE:${profile.role}`);
+  if (profile.phone) lines.push(`TEL;TYPE=CELL:${profile.phone.replace(/\s/g, "")}`);
+  if (profile.email) lines.push(`EMAIL;TYPE=WORK:${profile.email}`);
+  if (profile.bio) lines.push(`NOTE:${profile.bio}`);
+  lines.push("END:VCARD");
   return lines.join("\r\n");
 }
 
@@ -39,10 +28,11 @@ export async function GET(
   { params }: { params: Promise<{ token: string }> }
 ) {
   const { token } = await params;
+  const profile = await getProfileByToken(token);
 
-  // Token isn't used yet — same profile for everyone. Later: look up by token.
-  void token;
-  const profile = SAMPLE_PROFILE;
+  if (!profile) {
+    return new Response("Not found", { status: 404 });
+  }
 
   const vcard = buildVCard(profile);
 
@@ -51,7 +41,6 @@ export async function GET(
     headers: {
       "Content-Type": "text/vcard; charset=utf-8",
       "Content-Disposition": `attachment; filename="${profile.name.replace(/\s/g, "_")}.vcf"`,
-      // No caching during dev — change the profile and refresh, you get the new one.
       "Cache-Control": "no-store",
     },
   });

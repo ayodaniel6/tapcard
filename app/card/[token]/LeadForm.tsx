@@ -2,7 +2,13 @@
 
 import { useState } from "react";
 
-export default function LeadForm({ token }: { token: string }) {
+export default function LeadForm({
+  token,
+  ownerName,
+}: {
+  token: string;
+  ownerName: string;
+}) {
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
   const [contact, setContact] = useState("");
@@ -43,7 +49,7 @@ export default function LeadForm({ token }: { token: string }) {
         onClick={() => setOpen(true)}
         className="mt-6 block w-full text-center text-sm text-slate-400 hover:text-white transition"
       >
-        Want Ada to have your details too? →
+        Want {ownerName.split(" ")[0]} to have your details too? →
       </button>
     );
   }
