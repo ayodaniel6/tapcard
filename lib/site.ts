@@ -28,7 +28,7 @@ export const links = [
 
 export const competencies = [
   "Industrial Electrical Systems",
-  "Maintenance & troubleshooting",
+  "Maintenance & Troubleshooting",
   "Industrial Automation & Control",
   "Electrical Motor Control",
   "Variable Frequency Drives",
