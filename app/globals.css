@@ -1,26 +1,211 @@
 @import "tailwindcss";
 
+/* Drafting paper by day, control room by night. One signal colour: the indicator lamp. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --paper: #f3f2ed;
+  --panel: #fbfaf7;
+  --ink: #15161a;
+  --muted: #64656b;
+  --faint: #9a9a9f;
+  --line: #d9d7cf;
+  --grid: rgb(21 22 26 / 0.035);
+  --signal: #f04e0f;
+  --signal-soft: rgb(240 78 15 / 0.12);
+  --run: #16a34a;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --paper: #0f1012;
+    --panel: #15171a;
+    --ink: #ecebe6;
+    --muted: #9a9ba1;
+    --faint: #66676d;
+    --line: #2a2c31;
+    --grid: rgb(236 235 230 / 0.03);
+    --signal: #ff6a2b;
+    --signal-soft: rgb(255 106 43 / 0.14);
+    --run: #22c55e;
   }
 }
 
+@theme inline {
+  --color-paper: var(--paper);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-signal: var(--signal);
+  --color-signal-soft: var(--signal-soft);
+  --color-run: var(--run);
+  --font-sans: var(--font-plex-sans);
+  --font-mono: var(--font-plex-mono);
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  scroll-behavior: smooth;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-plex-sans), system-ui, sans-serif;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+::selection {
+  background: var(--signal);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+
+/* ---------- Ladder diagram ---------- */
+.flow {
+  stroke-dasharray: 6 8;
+  animation: flow 0.9s linear infinite;
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+
+.lamp-on {
+  filter: drop-shadow(0 0 10px var(--run));
+}
+
+.pulse {
+  animation: pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--run) 50%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 6px transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow,
+  .pulse {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------- Written entries ---------- */
+.prose-entry {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--ink);
+}
+.prose-entry > * + * {
+  margin-top: 1.15em;
+}
+.prose-entry > :first-child {
+  margin-top: 0;
+}
+.prose-entry h2 {
+  margin-top: 2.4em;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+.prose-entry h2::before {
+  content: "§ ";
+  color: var(--signal);
+  font-family: var(--font-plex-mono), monospace;
+  font-weight: 400;
+}
+.prose-entry h3 {
+  margin-top: 1.8em;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.prose-entry a {
+  text-decoration: underline;
+  text-decoration-color: var(--signal);
+  text-underline-offset: 3px;
+}
+.prose-entry ul,
+.prose-entry ol {
+  padding-left: 1.3em;
+}
+.prose-entry ul {
+  list-style: square;
+}
+.prose-entry ol {
+  list-style: decimal;
+}
+.prose-entry li + li {
+  margin-top: 0.35em;
+}
+.prose-entry li::marker {
+  color: var(--signal);
+}
+.prose-entry blockquote {
+  border-left: 2px solid var(--signal);
+  padding: 0.2em 0 0.2em 1em;
+  color: var(--muted);
+}
+.prose-entry code {
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 0.88em;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 0.1em 0.35em;
+}
+.prose-entry pre {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 1em 1.2em;
+  overflow-x: auto;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+.prose-entry pre code {
+  border: 0;
+  padding: 0;
+  background: none;
+}
+.prose-entry img {
+  width: 100%;
+  border: 1px solid var(--line);
+}
+.prose-entry hr {
+  border: 0;
+  border-top: 1px dashed var(--line);
+  margin: 2.5em 0;
+}
+.prose-entry table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+.prose-entry th,
+.prose-entry td {
+  border: 1px solid var(--line);
+  padding: 0.5em 0.75em;
+  text-align: left;
+}
+.prose-entry th {
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  font-weight: 500;
 }
