@@ -12,7 +12,7 @@ export const site = {
   tagline:
     "I work where power meets process: motor control, drives, sensors and the production equipment that depends on them.",
   summary:
-    "Electrical & Electronics Engineer with a developing specialisation in industrial electrical systems, automation, instrumentation and control. Hands-on with motor control circuits, variable frequency drives, industrial sensors and equipment troubleshooting, with practical exposure to preventive maintenance and fault diagnosis in production and critical-infrastructure environments. I'm building toward expertise in automated production systems, control architecture and process optimisation, and I care about one thing above all: equipment that runs reliably.",
+    "Electrical & Electronics Engineer with a developing specialisation in Industrial Electrical Systems, Automation, Instrumentation and Control. Hands-on with Motor Control Circuits, Variable Frequency Drives (VFDs), Industrial Sensors and Equipment Troubleshooting, with Practical Exposure to Preventive Maintenance and Fault Diagnosis in Production and Critical-Infrastructure Environments. I'm building toward expertise in Automated Production systems, Control Architecture and Process Optimisation, and I care about one thing above all: equipment that runs reliably.",
   email: "danielakindoyin2@gmail.com",
   cv: "/daniel-ayodeji-cv.pdf",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
@@ -27,18 +27,18 @@ export const links = [
 ];
 
 export const competencies = [
-  "Industrial electrical systems",
+  "Industrial Electrical Systems",
   "Maintenance & troubleshooting",
-  "Industrial automation & control",
-  "Electrical motor control",
-  "Variable frequency drives",
-  "Instrumentation & sensors",
-  "PLC fundamentals",
-  "Control panels & circuitry",
-  "Preventive maintenance",
-  "Inspection & fault diagnosis",
-  "Production equipment support",
-  "Technical documentation",
+  "Industrial Automation & Control",
+  "Electrical Motor Control",
+  "Variable Frequency Drives",
+  "Instrumentation & Sensors",
+  "PLC Fundamentals",
+  "Control Panels & Circuitry",
+  "Preventive Maintenance",
+  "Inspection & Fault Diagnosis",
+  "Production Equipment Support",
+  "Technical Documentation",
 ];
 
 export const skills: { group: string; items: string[] }[] = [
@@ -46,25 +46,25 @@ export const skills: { group: string; items: string[] }[] = [
     group: "Electrical & Control",
     items: [
       "DOL, Star-Delta & Forward-Reverse starters",
-      "VFD setup & motor control",
-      "Contactors, relays & overload protection",
-      "Control panels",
+      "VFD setup & Motor Control",
+      "Contactors, Relays & Overload Protection",
+      "Control Panels",
     ],
   },
   {
     group: "Instrumentation",
     items: [
-      "PNP/NPN photoelectric sensors",
-      "Proximity sensors & limit switches",
-      "Float switches",
-      "Sensor-based monitoring",
+      "PNP/NPN Photoelectric Sensors",
+      "Proximity Sensors & Limit Switches",
+      "Float Switches",
+      "Sensor-Based Monitoring",
     ],
   },
   {
     group: "Automation",
     items: [
-      "PLC fundamentals & control principles",
-      "PLC-controlled production environments",
+      "PLC Fundamentals & Control Principles",
+      "PLC-controlled Production Environments",
       "PC|SCHEMATIC (learning)",
     ],
   },
@@ -81,10 +81,10 @@ export const experience = [
     period: "2026 — Present",
     place: "Lagos",
     points: [
-      "Hands-on industrial equipment maintenance and troubleshooting in a production environment.",
-      "Support preventive maintenance on production equipment.",
-      "Document maintenance activities and keep equipment records.",
-      "Work alongside engineers and technicians on daily operations.",
+      "Hands-on Industrial Equipment Maintenance and Troubleshooting in a Production Environment.",
+      "Support Preventive Maintenance on Production Equipment.",
+      "Document Maintenance Activities and Keep Equipment Records.",
+      "Work alongside Engineers and Technicians on Daily Operations.",
     ],
   },
   {
@@ -93,10 +93,10 @@ export const experience = [
     period: "2025 — 2026",
     place: "Ibadan, Oyo State",
     points: [
-      "Supported maintenance of power backup systems and critical infrastructure.",
-      "Carried out routine inspections and assisted with equipment fault diagnosis.",
-      "Maintained service records and operational reports.",
-      "Investigated and resolved technical issues with senior technicians.",
+      "Supported maintenance of Power Backup Systems and Critical Infrastructure.",
+      "Carried out Routine Inspections and assisted with Equipment Fault Diagnosis.",
+      "Maintained Service Records and Operational Reports.",
+      "Investigated and Resolved Technical Issues with Senior Technicians.",
     ],
   },
 ];
