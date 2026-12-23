@@ -56,7 +56,12 @@ export function SiteFooter() {
           />
         </div>
         <div className="mt-6 flex flex-col gap-4 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>© {site.fullName}. Built and written by me.</p>
+          <p>
+            © {site.fullName}. Built and written by me.{" "}
+            <Link href="/admin" prefetch={false} className="ml-2 text-faint transition-colors hover:text-signal">
+              Editor
+            </Link>
+          </p>
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
             {links.map((l) => (
               <li key={l.label}>
