@@ -22,6 +22,10 @@ create index if not exists entries_kind_published_idx
 
 alter table public.entries enable row level security;
 
+-- Newer Supabase projects don't grant table access to API roles automatically.
+grant select on public.entries to anon, authenticated;
+grant all on public.entries to service_role;
+
 -- Visitors (publishable key) can read published entries only.
 -- Writing happens server-side with the secret key, which bypasses RLS.
 drop policy if exists "Published entries are public" on public.entries;

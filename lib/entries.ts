@@ -28,10 +28,12 @@ const publicClient = createClient(
   { auth: { persistSession: false } }
 );
 
+// If Supabase fails, keep the empty result only briefly so the site recovers on its own.
+const RETRY_SOON = { stale: 300, revalidate: 60, expire: 3600 };
+
 export async function getEntries(kind: Kind): Promise<Entry[]> {
   "use cache";
   cacheTag(ENTRIES_TAG);
-  cacheLife("hours");
 
   const { data, error } = await publicClient
     .from("entries")
@@ -43,15 +45,16 @@ export async function getEntries(kind: Kind): Promise<Entry[]> {
 
   if (error) {
     console.error(`Could not load ${kind} entries:`, error.message);
+    cacheLife(RETRY_SOON);
     return [];
   }
+  cacheLife("hours");
   return (data ?? []) as Entry[];
 }
 
 export async function getEntry(kind: Kind, slug: string): Promise<Entry | null> {
   "use cache";
   cacheTag(ENTRIES_TAG);
-  cacheLife("hours");
 
   const { data, error } = await publicClient
     .from("entries")
@@ -63,8 +66,10 @@ export async function getEntry(kind: Kind, slug: string): Promise<Entry | null> 
 
   if (error) {
     console.error(`Could not load ${kind} "${slug}":`, error.message);
+    cacheLife(RETRY_SOON);
     return null;
   }
+  cacheLife("hours");
   return data as Entry | null;
 }
 
