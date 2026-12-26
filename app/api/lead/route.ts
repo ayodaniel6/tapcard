@@ -1,9 +1,4 @@
-import { createClient } from "@supabase/supabase-js";
-
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!
-);
+import { getProfileByToken, withProfilesAccess } from "@/lib/profiles";
 
 export async function POST(request: Request) {
   let body: { token?: string; name?: string; contact?: string };
@@ -25,9 +20,13 @@ export async function POST(request: Request) {
     return Response.json({ error: "Field too long" }, { status: 400 });
   }
 
-  const { error } = await supabase
-    .from("leads")
-    .insert({ owner_token: token, name: name.trim(), contact: contact.trim() });
+  // Only accept leads for cards that exist.
+  if (!(await getProfileByToken(token))) {
+    return Response.json({ error: "Unknown card" }, { status: 404 });
+  }
+
+  const lead = { owner_token: token, name: name.trim(), contact: contact.trim() };
+  const { error } = await withProfilesAccess((db) => db.from("leads").insert(lead));
 
   if (error) {
     console.error("Supabase insert failed:", error);

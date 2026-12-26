@@ -1,13 +1,6 @@
-import { getProfileByToken } from "@/lib/profiles";
+import { getProfileByToken, toUrl, type Profile } from "@/lib/profiles";
 
-function buildVCard(profile: {
-  name: string;
-  role: string | null;
-  company: string | null;
-  bio: string | null;
-  phone: string | null;
-  email: string | null;
-}): string {
+function buildVCard(profile: Profile): string {
   const lines = [
     "BEGIN:VCARD",
     "VERSION:3.0",
@@ -18,6 +11,12 @@ function buildVCard(profile: {
   if (profile.role) lines.push(`TITLE:${profile.role}`);
   if (profile.phone) lines.push(`TEL;TYPE=CELL:${profile.phone.replace(/\s/g, "")}`);
   if (profile.email) lines.push(`EMAIL;TYPE=WORK:${profile.email}`);
+  const website = toUrl(profile.website);
+  const linkedin = profile.linkedin?.trim()
+    ? toUrl(profile.linkedin, /linkedin\.com/i.test(profile.linkedin) ? "https://" : "https://www.linkedin.com/")
+    : null;
+  if (website) lines.push(`URL:${website}`);
+  if (linkedin) lines.push(`URL;TYPE=LinkedIn:${linkedin}`);
   if (profile.bio) lines.push(`NOTE:${profile.bio}`);
   lines.push("END:VCARD");
   return lines.join("\r\n");

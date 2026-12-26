@@ -17,9 +17,17 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
           <Link href="/admin" className="flex items-center gap-2">
             <span className="text-signal">■</span> Editor
           </Link>
-          <Link href="/" target="_blank" className="text-muted hover:text-signal">
-            View site ↗
-          </Link>
+          <nav className="flex items-center gap-5">
+            <Link href="/admin" className="text-muted hover:text-signal">
+              Entries
+            </Link>
+            <Link href="/admin/cards" className="text-muted hover:text-signal">
+              Cards &amp; QR
+            </Link>
+            <Link href="/" target="_blank" className="text-muted hover:text-signal">
+              View site ↗
+            </Link>
+          </nav>
         </div>
       </header>
       <main className="mx-auto max-w-6xl px-5 py-10 sm:px-8">{children}</main>

@@ -32,3 +32,13 @@ Go to `/admin`, sign in, and choose **New entry**:
 - Write in the editor with the toolbar (headings, lists, tables, links). Paste or upload images straight into the text; large photos are resized before upload.
 - **Nameplate data** adds key specs (e.g. *Rating · 5.5 kW, 415 V*) to the project card.
 - **Save draft** keeps it private; **Publish** puts it live immediately.
+
+## Cards & QR codes
+
+Each row in the Supabase `profiles` table is a card at `/card/<token>` (e.g. professional, personal, company). Run [`supabase/cards.sql`](supabase/cards.sql) once to add the optional `website`, `linkedin` and `show_portfolio` fields. Set `show_portfolio` to false on a company card to hide the "View portfolio" button.
+
+`/admin/cards` shows a QR code for the portfolio and for every card, with PNG and SVG downloads. Codes use `NEXT_PUBLIC_SITE_URL` when it is set, otherwise the address the editor is open on.
+
+### Privacy
+
+Card pages, the vCard download and the lead form read and write Supabase on the server with `SUPABASE_SECRET_KEY`, so visitors only ever receive the one card they open. After deploying, run [`supabase/lock-down.sql`](supabase/lock-down.sql) to remove the publishable key's access to `profiles` and `leads`. Until then the code falls back to the publishable key so cards keep working.

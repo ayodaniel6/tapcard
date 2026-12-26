@@ -36,7 +36,7 @@ export default function LeadForm({
 
   if (status === "sent") {
     return (
-      <p className="mt-6 text-center text-sm text-emerald-400">
+      <p className="mt-6 text-center text-sm text-run">
         Thanks — your details were sent.
       </p>
     );
@@ -47,7 +47,7 @@ export default function LeadForm({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="mt-6 block w-full text-center text-sm text-slate-400 hover:text-white transition"
+        className="mt-6 block w-full text-center text-sm text-muted transition-colors hover:text-signal"
       >
         Want {ownerName.split(" ")[0]} to have your details too? →
       </button>
@@ -56,7 +56,7 @@ export default function LeadForm({
 
   return (
     <form onSubmit={handleSubmit} className="mt-6 space-y-2">
-      <p className="text-center text-sm text-slate-400">
+      <p className="text-center text-sm text-muted">
         Leave your name and a way to reach you.
       </p>
       <input
@@ -66,7 +66,7 @@ export default function LeadForm({
         onChange={(e) => setName(e.target.value)}
         maxLength={200}
         required
-        className="w-full rounded-xl bg-slate-900 px-4 py-3 text-sm text-white placeholder:text-slate-600 outline-none focus:ring-2 focus:ring-slate-700"
+        className="w-full border border-line bg-panel px-4 py-3 text-sm outline-none placeholder:text-faint focus:border-ink"
       />
       <input
         type="text"
@@ -75,26 +75,26 @@ export default function LeadForm({
         onChange={(e) => setContact(e.target.value)}
         maxLength={200}
         required
-        className="w-full rounded-xl bg-slate-900 px-4 py-3 text-sm text-white placeholder:text-slate-600 outline-none focus:ring-2 focus:ring-slate-700"
+        className="w-full border border-line bg-panel px-4 py-3 text-sm outline-none placeholder:text-faint focus:border-ink"
       />
       <div className="flex gap-2">
         <button
           type="submit"
           disabled={status === "sending"}
-          className="flex-1 rounded-full bg-white text-slate-950 font-semibold py-3 text-sm disabled:opacity-50"
+          className="flex-1 bg-ink py-3 font-mono text-[11px] uppercase tracking-[0.12em] text-paper transition-colors hover:bg-signal disabled:opacity-50"
         >
           {status === "sending" ? "Sending…" : "Send"}
         </button>
         <button
           type="button"
           onClick={() => setOpen(false)}
-          className="rounded-full px-4 text-sm text-slate-400 hover:text-white transition"
+          className="px-4 font-mono text-[11px] uppercase tracking-[0.12em] text-muted transition-colors hover:text-ink"
         >
           Cancel
         </button>
       </div>
       {status === "error" && (
-        <p className="text-center text-sm text-red-400">
+        <p className="text-center text-sm text-signal">
           Something went wrong. Try again.
         </p>
       )}
