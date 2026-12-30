@@ -10,9 +10,12 @@ function Rivet({ className }: { className: string }) {
   );
 }
 
-/** A project shown the way a motor shows its ratings: on a riveted plate. */
-export function Nameplate({ entry, index }: { entry: Entry; index: number }) {
-  const no = `P-${String(index + 1).padStart(2, "0")}`;
+/**
+ * A project shown the way a motor shows its ratings: on a riveted plate.
+ * `number` counts up from the oldest project, so it never changes when new ones are added.
+ */
+export function Nameplate({ entry, number }: { entry: Entry; number: number }) {
+  const no = `P-${String(number).padStart(2, "0")}`;
   return (
     <Link
       href={`/work/${entry.slug}`}

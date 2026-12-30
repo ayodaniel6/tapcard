@@ -43,11 +43,11 @@ export async function EntryView({ kind, params }: { kind: Kind; params: Promise<
   if (!entry) notFound();
 
   const index = all.findIndex((e) => e.id === entry.id);
-  // Projects are listed oldest-first, logs newest-first; "next" always means the following card.
+  // Lists are newest-first; "next" is the following card. Numbers count up from the oldest.
   const next = all[index + 1] ?? null;
   const number =
     kind === "project"
-      ? `P-${String(index + 1).padStart(2, "0")}`
+      ? `P-${String(all.length - index).padStart(2, "0")}`
       : `№${String(all.length - index).padStart(3, "0")}`;
 
   return (

@@ -71,7 +71,7 @@ export default async function Home() {
         {projects.length > 0 ? (
           <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {projects.slice(0, 6).map((p, i) => (
-              <Nameplate key={p.id} entry={p} index={i} />
+              <Nameplate key={p.id} entry={p} number={projects.length - i} />
             ))}
           </div>
         ) : (

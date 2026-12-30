@@ -40,8 +40,9 @@ export async function getEntries(kind: Kind): Promise<Entry[]> {
     .select("*")
     .eq("kind", kind)
     .eq("published", true)
-    .order("published_at", { ascending: kind === "project" })
-    .order("created_at", { ascending: kind === "project" });
+    // Newest first. The Date field in the editor controls the order.
+    .order("published_at", { ascending: false })
+    .order("created_at", { ascending: false });
 
   if (error) {
     console.error(`Could not load ${kind} entries:`, error.message);
